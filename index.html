@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Meals & Recipes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        
+        <aside class="bg-dark text-white p-3 min-vh-100 sidebar-container">
+            <div class="sidebar-heading text-center py-4 fs-4 fw-bold border-bottom border-secondary mb-4">
+                <i class="bi bi-egg-fried text-success me-2"></i>NutriPlan
+            </div>
+            
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action bg-transparent text-white active border-0 py-3"id="meal">
+                    <i class="bi bi-house-door me-3"></i>Meals & Recipes
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-transparent text-white border-0 py-3 text-white-50" id="scan" >
+                    <i class="bi bi-qr-code-scan me-3"></i>Product Scanner
+                </a>
+                <a href="#" class="list-group-item list-group-item-action bg-transparent text-white border-0 py-3 text-white-50" id="log">
+                    <i class="bi bi-journal-text me-3"></i>Food Log
+                </a>
+            </div>
+        </aside>
+        <main class="flex-grow-1 p-4 bg-light main-content-container" >
+            <div class="to-contain"id="meals">
+  <header class="mb-5 bg-white p-4 rounded shadow-sm">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="search-input" class="form-content form-control border-start-0 py-2" placeholder="Search recipes by name...">
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 text-md-end">
+                        <div class="btn-group" role="group" id="category-filters">
+                            <button type="button" class="btn btn-success active" data-category="all">All</button>
+                            <button type="button" class="btn btn-outline-success" data-category="chicken">Chicken</button>
+                            <button type="button" class="btn btn-outline-success" data-category="seafood">Seafood</button>
+                            <button type="button" class="btn btn-outline-success" data-category="vegetarian">Vegetarian</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="recipes-container">
+                
+                
+                </section>
+
+
+  
+
+
+
+            </div>
+
+
+
+
+
+
+                          <section id="scanner-section" class="d-none bg-white p-4 rounded shadow-sm mb-4 mt-5">
+    <h3 class="fw-bold mb-4"><i class="bi bi-qr-code-scan text-success me-2"></i>Product Scanner</h3>
+    
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label class="form-label text-muted small">Enter product barcode number (e.g., 7613034626844)</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-barcode"></i></span>
+                <input type="text" id="barcode-input" class="form-control" placeholder="Type barcode here...">
+                <button class="btn btn-success" id="scan-btn" type="button">Lookup Product</button>
+            </div>
+        </div>
+    </div>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            
+            <div id="product-card" class="card shadow border-0 d-none">
+                <div class="row g-0">
+                    
+                    <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-3" style="min-height: 250px;">
+                        <img id="product-img" src="" class="img-fluid rounded shadow-sm" alt="صورة المنتج" style="max-height: 250px; object-fit: contain;">
+                    </div>
+                    
+                    <div class="col-md-7">
+                        <div class="card-body p-4 text-end" dir="rtl">
+                            <span id="product-brand" class="badge bg-secondary mb-2 fs-6"></span>
+                            
+                            <h3 id="product-title" class="card-title fw-bold text-dark mb-3"></h3>
+                            
+                            <hr>
+                            
+                            <div class="mb-3">
+                                <h6 class="fw-bold text-muted mb-2">
+                                    <i class="bi bi-list-stars me-1"></i> المكونات:
+                                </h6>
+                                <p id="product-ingredients" class="card-text text-secondary small lh-base"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div id="product-placeholder" class="text-center text-muted my-5">
+                <i class="bi bi-upc-scan d-block display-1 mb-3 text-secondary"></i>
+                <p class="fs-5">برجاء تمرير الباركود لعرض تفاصيل المنتج</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+</section>
+
+
+
+<div id="foodlog" class="d-none">
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-danger text-white">
+                <p class="mb-1 small">Total Calories</p>
+                <h3 class="fw-bold m-0"><span id="total-calories-text">0</span> kcal</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-success text-white">
+                <p class="mb-1 small">Total Protein</p>
+                <h3 class="fw-bold m-0"><span id="total-protein-text">0</span>g</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-warning text-dark">
+                <p class="mb-1 small">Total Carbs</p>
+                <h3 class="fw-bold m-0"><span id="total-carbs-text">0</span>g</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow-sm">
+        <h4 class="fw-bold mb-3">Logged Meals</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Meal</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="log-table-body">
+                    </tbody>
+            </table>
+        </div>
+        <div id="empty-log-msg" class="text-center py-4 text-muted">
+            <i class="bi bi-cart-plus fs-2 d-block mb-2"></i>
+            No meals added to log today.
+        </div>
+    </div>
+</div>
+
+
+          
+
+
+
+
+  
+
+
+
+        </main>
+
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

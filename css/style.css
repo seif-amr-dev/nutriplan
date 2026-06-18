@@ -1,0 +1,43 @@
+/* تصفير الهوامش الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* تحديد عرض ثابت للسايد بار ومنعه من الانكماش */
+.sidebar-container {
+    width: 260px;
+    min-width: 260px;
+    transition: all 0.3s ease;
+}
+
+/* جعل المحتوى الرئيسي قابل للاسكرول لو الكروت زادت */
+.main-content-container {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* تأثير خفيف عند الوقوف على روابط السايد بار */
+.list-group-item:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+}
+
+/* تعديل شكل الـ Active في أزرار الـ Bootstrap ليتماشى مع ديزاين الامتحان */
+.list-group-item.active {
+    background-color: #198754 !important; /* لون أخضر براند بوتستراب */
+}
+
+.active{
+
+    background-color: #198754 !important;
+}
+.passive{
+
+    background-color: #212529 !important;
+}
+
+
+
+
